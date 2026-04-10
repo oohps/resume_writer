@@ -1,0 +1,6 @@
+src/API_KEY.py
+.git
+*.aux
+*.log
+*.out
+*.synctex.gz
