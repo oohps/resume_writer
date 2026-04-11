@@ -72,15 +72,6 @@ class Data_Processing_Agent:
     def get_conversation(self, state:ResumeState) -> str:
         messages = state["query_messages"]
         total_messages = len(messages)
-        print(f"[DEBUG] 对话历史总消息数: {total_messages}")
-
-        # 只处理最近的两条消息（一轮对话）以避免重复提取
-        if total_messages >= 2:
-            recent_messages = messages[-2:]
-            print(f"[DEBUG] 只处理最近 {len(recent_messages)} 条消息")
-        else:
-            recent_messages = messages
-            print(f"[DEBUG] 处理所有 {len(recent_messages)} 条消息")
 
         conversation = ''
         # 从messages 中提取 content
@@ -93,7 +84,6 @@ class Data_Processing_Agent:
             else:
                 print("illegal message, error: data_processing")
 
-        print(f"[DEBUG] 提取的对话文本: {conversation}")
         return conversation
 
     # 处理获得的 json 数据，
@@ -101,12 +91,8 @@ class Data_Processing_Agent:
         import json
         import re
 
-        print(f"\n[DEBUG Data Processing] Starting process_json")
-        print(f"[DEBUG Data Processing] Conversation history length: {len(state.get('query_messages', []))}")
-
         # 获取模型返回的 JSON 数据
         json_data = self.get_json(state)
-        print(f"[DEBUG Data Processing] Raw JSON extracted: {json_data}")
 
         # 清理可能的 markdown 代码块标记
         # 移除 ```json 和 ``` 标记
@@ -129,7 +115,6 @@ class Data_Processing_Agent:
         resume = state.get("resume", {})
         if not resume:
             resume = {}
-        print(f"[DEBUG Data Processing] Existing resume before merge: {resume}")
 
         # 合并标量字段
         scalar_fields = ["name", "phone", "email"]
@@ -167,7 +152,6 @@ class Data_Processing_Agent:
 
         # 计算新的缺失字段
         updated_missing_fields = self._update_missing_fields(state)
-        print(f"[DEBUG Data Processing] 更新后的缺失字段: {updated_missing_fields}")
 
         return {'resume': resume, 'missing_fields': updated_missing_fields}
 

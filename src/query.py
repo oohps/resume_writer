@@ -58,7 +58,6 @@ class Query_Agent:
 
         # 更新对话历史
         query_messages = messages + [ai_message] + [human_message]
-        print(f"[DEBUG Query Agent] Updated conversation history length: {len(query_messages)}")
 
         return {"query_messages": query_messages}
 

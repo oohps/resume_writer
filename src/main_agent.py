@@ -44,8 +44,8 @@ MAIN_AGENT_PROMPT = """你是一名简历生成系统的调度员，负责协调
 缺失字段：
 {missing_fields}
 
-上一次的对话:
-{last_message}
+所有对话历史:
+{all_messages}
 """
 
 class Main_Agent:
@@ -55,37 +55,19 @@ class Main_Agent:
     def call_model(self, state:ResumeState):
         query_messages = state.get("query_messages", [])
         # 将用户最后一条信息放入
-        last_user_msg = None
-        last_user_msg_type = None
-        for msg in reversed(query_messages):
-            if isinstance(msg, HumanMessage):
-                last_user_msg = msg.content
-                last_user_msg_type = "HumanMessage"
-                break
-            elif isinstance(msg, AIMessage):
-                last_user_msg_type = "AIMessage"
-
-        print(f"\n[DEBUG Main Agent] State analysis:")
-        print(f"  - Resume: {state.get('resume', {})}")
-        print(f"  - Missing fields: {state.get('missing_fields', [])}")
-        print(f"  - Query messages count: {len(query_messages)}")
-        print(f"  - Last user message type: {last_user_msg_type}")
-        print(f"  - Last user message content: {last_user_msg}")
-        print(f"  - Current next_action in state: {state.get('next_action', 'N/A')}")
+        print(query_messages)
 
         messages = [
             SystemMessage(content=MAIN_AGENT_PROMPT.format(
                 resume=state.get("resume", {}),
                 missing_fields=state.get("missing_fields", []),
-                last_message=last_user_msg or "无新消息"
+                all_messages=None
         ))]
 
         model = ChatOpenAI(model=model_config['data_processing_model'])
 
         result = model.invoke(messages)
-        print(f"[DEBUG Main Agent] Model raw response: {result.content}")
         action = self.get_action(result.content)
-        print(f"[DEBUG Main Agent] Parsed action: {action}")
 
         return {"next_action": action}
 
