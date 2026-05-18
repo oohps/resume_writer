@@ -1,0 +1,86 @@
+{
+  "basic_info": {
+    "name": "Kevin",
+    "phone": "123456",
+    "email": "123@qq.com",
+    "location": "广州",
+    "github": "",
+    "portfolio": "",
+    "linkedin": ""
+  },
+  "job_intention": {
+    "target_role": "agent开发",
+    "target_city": "深圳"
+  },
+  "education": [
+    {
+      "school": "双鸭山大学",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "start_date": "2021-09-01",
+      "end_date": "2026-05-01",
+      "gpa": "3.8/4.0",
+      "honors": [
+        "校级三等奖学金",
+        "校级二等奖学金"
+      ]
+    }
+  ],
+  "skills": {
+    "programming_languages": [
+      "Python",
+      "C++"
+    ]
+  },
+  "projects": [
+    {
+      "name": "基于LangGraph的智能对话简历生成系统",
+      "role": "核心开发",
+      "start_date": "2026-02-01",
+      "end_date": "2026-04-01",
+      "tech_stack": [
+        "Python",
+        "LangGraph",
+        "Redis",
+        "SQLite",
+        "Latex"
+      ],
+      "description": [
+        "基于 LangGraph 搭建多 Agent 对话系统，通过自然语言问答引导用户补全简历信息并自动生成 LaTeX PDF",
+        "设计规则引擎 + LLM 混合架构，200+ 行确定性规则控制状态流转，DeepSeek 负责内容抽取与生成",
+        "采用 Tool-Calling 模式让 LLM 自主读取 LaTeX 模板、填充数据、输出文件，实现端到端自动化",
+        "覆盖 10 个简历模块，支持单条/多条两种模式，Redis + SQLite 双存储实现状态持久化"
+      ],
+    },
+    {
+      "name": "AI文件管理助手XingClaw",
+      "role": "开发",
+      "start_date": "2026-05-01",
+      "end_date": "2025-05-01",
+      "tech_stack": [
+        "Python"
+      ],
+      "description": [
+        "这是一个基于Python的AI系统，我负责AI消息层的开发"
+      ],
+      "highlights": [
+        "兼容了OpenAI和Anthropic两种消息类型",
+        "采用React的思想进行流程控制"
+      ]
+    }
+  ],
+  "internships": [],
+  "competitions": [
+    {
+      "name": "校内编程比赛",
+      "award": "金牌"
+    },
+    {
+      "name": "数模比赛",
+      "award": "省二等奖"
+    }
+  ],
+  "campus_experience": [],
+  "certificates": [],
+  "self_evaluation": "我是一个不错的人"
+}

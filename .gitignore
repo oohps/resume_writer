@@ -4,3 +4,13 @@ src/API_KEY.py
 *.log
 *.out
 *.synctex.gz
+
+PRD.*
+*.db
+config.yaml
+
+开发日志.md
+
+.claude/
+output/
+
