@@ -4,6 +4,9 @@ src/API_KEY.py
 *.log
 *.out
 *.synctex.gz
+__pycache__/
+*.pyc
+*.pyo
 
 PRD.*
 *.db
